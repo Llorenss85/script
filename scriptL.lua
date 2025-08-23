@@ -29,26 +29,19 @@ local menuVisible = true
 
 toggleButton.MouseButton1Click:Connect(function()
     if menuVisible then
-        -- Ocultar/Achicar
-        frame.Size = UDim2.new(0, 200, 0, 30) -- achicar frame
+        frame.Size = UDim2.new(0, 200, 0, 40) -- frame achicado
         for _, child in ipairs(frame:GetChildren()) do
-            if child:IsA("TextButton") or child:IsA("TextBox") then
+            if child ~= toggleButton then
                 child.Visible = false
             end
         end
-        toggleButton.Visible = true -- asegurarse que el botón siga visible
-        toggleButton.Position = UDim2.new(0, 10, 0, 0)
         toggleButton.Text = "Mostrar Menu"
         menuVisible = false
     else
-        -- Mostrar otra vez
-        frame.Size = UDim2.new(0, 200, 0, 320) -- tamaño original
+        frame.Size = UDim2.new(0, 200, 0, 340) -- tamaño original
         for _, child in ipairs(frame:GetChildren()) do
-            if child:IsA("TextButton") or child:IsA("TextBox") then
-                child.Visible = true
-            end
+            child.Visible = true
         end
-        toggleButton.Position = UDim2.new(0, 10, 0, -40)
         toggleButton.Text = "Ocultar Menu"
         menuVisible = true
     end
@@ -136,6 +129,7 @@ buttonInvert.MouseButton1Click:Connect(function()
         end
     end
 end)
+
 
 
 
