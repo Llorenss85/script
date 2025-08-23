@@ -99,7 +99,7 @@ toggleButton.MouseButton1Click:Connect(function()
         toggleButton.Text = "Mostrar Menu"
         menuVisible = false
     else
-        frame.Size = UDim2.new(0, 200, 0, 440)
+        frame.Size = UDim2.new(0, 200, 0, 500)
         for _, child in ipairs(frame:GetChildren()) do
             child.Visible = true
         end
@@ -144,6 +144,7 @@ buttonSuperJump.MouseButton1Click:Connect(function()
         humanoid.Jump = true
     end
 end)
+
 
 
 
