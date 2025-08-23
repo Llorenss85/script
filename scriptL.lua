@@ -4,7 +4,7 @@ screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
 
 -- Frame (panel)
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 200, 0, 320) -- más alto para que entren todos
+frame.Size = UDim2.new(0, 200, 0, 340) -- más alto para que entren todos
 frame.Position = UDim2.new(0.5, -100, 0.5, -160) -- centrado
 frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 frame.Parent = screenGui
@@ -136,6 +136,7 @@ buttonInvert.MouseButton1Click:Connect(function()
         end
     end
 end)
+
 
 
 
