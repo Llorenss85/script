@@ -4,8 +4,8 @@ screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
 
 -- Frame (panel)
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 200, 0, 220) -- más alto para que entren todos
-frame.Position = UDim2.new(0.5, -100, 0.5, -110) -- centrado
+frame.Size = UDim2.new(0, 200, 0, 320) -- más alto para que entren todos
+frame.Position = UDim2.new(0.5, -100, 0.5, -160) -- centrado
 frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 frame.Parent = screenGui
 
@@ -65,16 +65,6 @@ buttonJump.MouseButton1Click:Connect(function()
 end)
 
 
-local char = game.Players.LocalPlayer.Character
-if char and char:FindFirstChild("Humanoid") then
-    local humanoid = char.Humanoid
-    if humanoid:FindFirstChild("BodyHeightScale") then
-        humanoid.BodyHeightScale.Value = 0.5 -- 50% más chico
-        humanoid.BodyWidthScale.Value = 0.5
-        humanoid.BodyDepthScale.Value = 0.5
-        humanoid.HeadScale.Value = 0.5
-    end
-end
 -- Botón Super Jump
 local buttonSuperJump = Instance.new("TextButton")
 buttonSuperJump.Size = UDim2.new(0, 180, 0, 40)
@@ -109,5 +99,6 @@ buttonInvert.MouseButton1Click:Connect(function()
         end
     end
 end)
+
 
 
