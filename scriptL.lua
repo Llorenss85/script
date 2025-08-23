@@ -20,7 +20,7 @@ input.Parent = frame
 -- Botón Toggle Menu
 local toggleButton = Instance.new("TextButton")
 toggleButton.Size = UDim2.new(0, 100, 0, 30)
-toggleButton.Position = UDim2.new(0, 10, 0, -40) -- arriba del menú
+toggleButton.Position = UDim2.new(0, 10, 0, 300) -- arriba del menú
 toggleButton.Text = "Ocultar Menu"
 toggleButton.Parent = frame
 
@@ -136,6 +136,7 @@ buttonInvert.MouseButton1Click:Connect(function()
         end
     end
 end)
+
 
 
 
