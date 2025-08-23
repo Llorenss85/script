@@ -53,9 +53,41 @@ buttonSuperJump.Parent = frame
 -- Animaciones
 local animations = {
     ["Zombie"] = "rbxassetid://507766666",
-    ["Dance"] = "rbxassetid://180436334", -- reemplazar con ID real si querés
+    ["Dance"] = "rbxassetid://5917459365", -- ID real de dance (reemplaza si es necesario)
 }
 
+-- Tabla para guardar las pistas de animación
+local animationTracks = {}
+
+-- Función para cargar animaciones cuando el personaje exista
+local function loadAnimations()
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local humanoid = char.Humanoid
+        local animator = humanoid:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoid)
+        
+        -- Limpiar animaciones anteriores
+        for name, track in pairs(animationTracks) do
+            track:Stop()
+        end
+        animationTracks = {}
+        
+        -- Cargar nuevas animaciones
+        for name, id in pairs(animations) do
+            local animation = Instance.new("Animation")
+            animation.AnimationId = id
+            animationTracks[name] = animator:LoadAnimation(animation)
+        end
+    end
+end
+
+-- Cargar animaciones cuando el personaje aparezca
+player.CharacterAdded:Connect(loadAnimations)
+if player.Character then
+    loadAnimations()
+end
+
+-- Botones de animaciones
 local animStartY = 260
 for i, name in ipairs({"Zombie", "Dance"}) do
     local animButton = Instance.new("TextButton")
@@ -65,16 +97,15 @@ for i, name in ipairs({"Zombie", "Dance"}) do
     animButton.Parent = frame
 
     animButton.MouseButton1Click:Connect(function()
-        local char = player.Character
-        if char and char:FindFirstChild("Humanoid") then
-            local humanoid = char.Humanoid
-            local animator = humanoid:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoid)
-            
-            local animation = Instance.new("Animation")
-            animation.AnimationId = animations[name]
-            
-            local track = animator:LoadAnimation(animation)
-            track:Play()
+        if animationTracks[name] then
+            -- Detener todas las animaciones primero
+            for _, track in pairs(animationTracks) do
+                track:Stop()
+            end
+            -- Reproducir la animación seleccionada
+            animationTracks[name]:Play()
+        else
+            warn("Animación '" .. name .. "' no cargada")
         end
     end)
 end
@@ -144,6 +175,7 @@ buttonSuperJump.MouseButton1Click:Connect(function()
         humanoid.Jump = true
     end
 end)
+
 
 
 
