@@ -111,24 +111,43 @@ buttonSuperJump.MouseButton1Click:Connect(function()
 end)
 
 -- Botón Invertir/Achicar
-local buttonInvert = Instance.new("TextButton")
-buttonInvert.Size = UDim2.new(0, 180, 0, 40)
-buttonInvert.Position = UDim2.new(0, 10, 0, 260)
-buttonInvert.Text = "Invertir/Achicar"
-buttonInvert.Parent = frame
+local isSmall = false
+local isFlipped = false
 
 buttonInvert.MouseButton1Click:Connect(function()
     local char = game.Players.LocalPlayer.Character
     if char and char:FindFirstChild("Humanoid") then
         local humanoid = char.Humanoid
-        if humanoid:FindFirstChild("BodyHeightScale") then
+        
+        -- Toggle tamaño
+        if isSmall then
+            humanoid.BodyHeightScale.Value = 1
+            humanoid.BodyWidthScale.Value = 1
+            humanoid.BodyDepthScale.Value = 1
+            humanoid.HeadScale.Value = 1
+            isSmall = false
+        else
             humanoid.BodyHeightScale.Value = 0.5
             humanoid.BodyWidthScale.Value = 0.5
             humanoid.BodyDepthScale.Value = 0.5
             humanoid.HeadScale.Value = 0.5
+            isSmall = true
+        end
+
+        -- Toggle rotación
+        if char.PrimaryPart then
+            if isFlipped then
+                char:SetPrimaryPartCFrame(char.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(180), 0))
+                isFlipped = false
+            else
+                char:SetPrimaryPartCFrame(char.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(180), 0))
+                isFlipped = true
+            end
         end
     end
 end)
+
+
 
 
 
