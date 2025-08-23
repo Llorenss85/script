@@ -1,12 +1,17 @@
--- Crear GUI
+--[[
+  GUI completo: Speed, Jump, Super Jump, Animaciones y Toggle de menú
+--]]
+
 local player = game.Players.LocalPlayer
+
+-- Crear ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Parent = player:WaitForChild("PlayerGui")
 
--- Frame (panel)
+-- Frame principal
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 200, 0, 360)
-frame.Position = UDim2.new(0.5, -100, 0.5, -180)
+frame.Size = UDim2.new(0, 200, 0, 440)
+frame.Position = UDim2.new(0.5, -100, 0.5, -220)
 frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 frame.Parent = screenGui
 
@@ -45,39 +50,28 @@ buttonSuperJump.Position = UDim2.new(0, 10, 0, 210)
 buttonSuperJump.Text = "Super Jump"
 buttonSuperJump.Parent = frame
 
---animacion
-local char = game.Players.LocalPlayer.Character
-if char and char:FindFirstChild("Humanoid") then
-    local humanoid = char.Humanoid
-    local animator = humanoid:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoid)
-
-    local animation = Instance.new("Animation")
-    animation.AnimationId = "rbxassetid://ANIMATION_ID_AQUI"
-
-    local track = animator:LoadAnimation(animation)
-    track:Play()
-end
---
+-- Animaciones
 local animations = {
     ["Zombie"] = "rbxassetid://507766666",
-    ["Dance"] = "rbxassetid://123456789", -- reemplazar con ID real
+    ["Dance"] = "rbxassetid://180436334", -- reemplazar con ID real si querés
 }
 
-for name, id in pairs(animations) do
+local animStartY = 260
+for i, name in ipairs({"Zombie", "Dance"}) do
     local animButton = Instance.new("TextButton")
     animButton.Size = UDim2.new(0, 180, 0, 40)
-    animButton.Position = UDim2.new(0, 10, 0, 260 + 50) -- ajustar según frame
+    animButton.Position = UDim2.new(0, 10, 0, animStartY + (i-1)*50)
     animButton.Text = name
     animButton.Parent = frame
 
     animButton.MouseButton1Click:Connect(function()
-        local char = game.Players.LocalPlayer.Character
+        local char = player.Character
         if char and char:FindFirstChild("Humanoid") then
             local humanoid = char.Humanoid
             local animator = humanoid:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoid)
             
             local animation = Instance.new("Animation")
-            animation.AnimationId = id
+            animation.AnimationId = animations[name]
             
             local track = animator:LoadAnimation(animation)
             track:Play()
@@ -85,83 +79,14 @@ for name, id in pairs(animations) do
     end)
 end
 
-
--- Botón Invertir / Achicar
-local buttonInvert = Instance.new("TextButton")
-buttonInvert.Size = UDim2.new(0, 180, 0, 40)
-buttonInvert.Position = UDim2.new(0, 10, 0, 260)
-buttonInvert.Text = "Invertir / Achicar"
-buttonInvert.Parent = frame
-
--- Botón Toggle Menu
+-- Toggle menú
 local toggleButton = Instance.new("TextButton")
 toggleButton.Size = UDim2.new(0, 180, 0, 30)
-toggleButton.Position = UDim2.new(0, 10, 0, 310)
+toggleButton.Position = UDim2.new(0, 10, 0, 410)
 toggleButton.Text = "Ocultar Menu"
 toggleButton.Parent = frame
 
--- Variables de estado
 local menuVisible = true
-local isSmall = false
-local isFlipped = false
-
--- Funciones de botones
-buttonSpeed.MouseButton1Click:Connect(function()
-    local char = player.Character
-    if char and char:FindFirstChild("Humanoid") then
-        local humanoid = char.Humanoid
-        local newSpeed = tonumber(inputSpeed.Text)
-        if newSpeed then
-            humanoid.WalkSpeed = newSpeed
-        else
-            warn("Por favor, escribe un número válido para Speed")
-        end
-    end
-end)
-
-buttonJump.MouseButton1Click:Connect(function()
-    local char = player.Character
-    if char and char:FindFirstChild("HumanoidRootPart") then
-        local hrp = char.HumanoidRootPart
-        hrp.Velocity = Vector3.new(hrp.Velocity.X, 200, hrp.Velocity.Z)
-    end
-end)
-
-buttonSuperJump.MouseButton1Click:Connect(function()
-    local char = player.Character
-    if char and char:FindFirstChild("HumanoidRootPart") then
-        local hrp = char.HumanoidRootPart
-        hrp.Velocity = Vector3.new(hrp.Velocity.X, 200, hrp.Velocity.Z)
-    end
-end)
-
-buttonInvert.MouseButton1Click:Connect(function()
-    local char = player.Character
-    if char and char:FindFirstChild("Humanoid") then
-        local humanoid = char.Humanoid
-        -- Toggle tamaño
-        if humanoid:FindFirstChild("BodyHeightScale") then
-            if isSmall then
-                humanoid.BodyHeightScale.Value = 1
-                humanoid.BodyWidthScale.Value = 1
-                humanoid.BodyDepthScale.Value = 1
-                humanoid.HeadScale.Value = 1
-                isSmall = false
-            else
-                humanoid.BodyHeightScale.Value = 0.5
-                humanoid.BodyWidthScale.Value = 0.5
-                humanoid.BodyDepthScale.Value = 0.5
-                humanoid.HeadScale.Value = 0.5
-                isSmall = true
-            end
-        end
-        -- Toggle rotación
-        if char.PrimaryPart then
-            char:SetPrimaryPartCFrame(char.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(180), 0))
-            isFlipped = not isFlipped
-        end
-    end
-end)
 
 toggleButton.MouseButton1Click:Connect(function()
     if menuVisible then
@@ -174,7 +99,7 @@ toggleButton.MouseButton1Click:Connect(function()
         toggleButton.Text = "Mostrar Menu"
         menuVisible = false
     else
-        frame.Size = UDim2.new(0, 200, 0, 360)
+        frame.Size = UDim2.new(0, 200, 0, 440)
         for _, child in ipairs(frame:GetChildren()) do
             child.Visible = true
         end
@@ -183,7 +108,40 @@ toggleButton.MouseButton1Click:Connect(function()
     end
 end)
 
+-- Funciones de botones
+buttonSpeed.MouseButton1Click:Connect(function()
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local humanoid = char.Humanoid
+        local newSpeed = tonumber(inputSpeed.Text)
+        if newSpeed then
+            humanoid.WalkSpeed = newSpeed
+        else
+            warn("Escribí un número válido para Speed")
+        end
+    end
+end)
 
+buttonJump.MouseButton1Click:Connect(function()
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local humanoid = char.Humanoid
+        local jumpPower = tonumber(inputJump.Text)
+        if jumpPower then
+            humanoid.JumpPower = jumpPower
+            humanoid.Jump = true
+        else
+            warn("Escribí un número válido para Jump")
+        end
+    end
+end)
 
-
+buttonSuperJump.MouseButton1Click:Connect(function()
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local humanoid = char.Humanoid
+        humanoid.JumpPower = 300
+        humanoid.Jump = true
+    end
+end)
 
