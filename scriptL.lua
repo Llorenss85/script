@@ -10,7 +10,7 @@ screenGui.Parent = player:WaitForChild("PlayerGui")
 
 -- Frame principal
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 200, 0, 440)
+frame.Size = UDim2.new(0, 200, 0, 500)
 frame.Position = UDim2.new(0.5, -100, 0.5, -220)
 frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 frame.Parent = screenGui
@@ -144,4 +144,5 @@ buttonSuperJump.MouseButton1Click:Connect(function()
         humanoid.Jump = true
     end
 end)
+
 
