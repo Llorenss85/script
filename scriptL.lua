@@ -82,7 +82,7 @@ end
 -- Toggle menú
 local toggleButton = Instance.new("TextButton")
 toggleButton.Size = UDim2.new(0, 180, 0, 30)
-toggleButton.Position = UDim2.new(0, 10, 0, 410)
+toggleButton.Position = UDim2.new(0, 10, 0, 460)
 toggleButton.Text = "Ocultar Menu"
 toggleButton.Parent = frame
 
@@ -144,5 +144,6 @@ buttonSuperJump.MouseButton1Click:Connect(function()
         humanoid.Jump = true
     end
 end)
+
 
 
