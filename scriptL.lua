@@ -17,6 +17,43 @@ input.PlaceholderText = "Escribe la velocidad"
 input.Text = ""
 input.Parent = frame
 
+-- Botón Toggle Menu
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 100, 0, 30)
+toggleButton.Position = UDim2.new(0, 10, 0, -40) -- arriba del menú
+toggleButton.Text = "Ocultar Menu"
+toggleButton.Parent = frame
+
+-- Estado del menú
+local menuVisible = true
+
+toggleButton.MouseButton1Click:Connect(function()
+    if menuVisible then
+        -- Ocultar/Achicar
+        frame.Size = UDim2.new(0, 200, 0, 30) -- achicar frame
+        for _, child in ipairs(frame:GetChildren()) do
+            if child:IsA("TextButton") or child:IsA("TextBox") then
+                child.Visible = false
+            end
+        end
+        toggleButton.Visible = true -- asegurarse que el botón siga visible
+        toggleButton.Position = UDim2.new(0, 10, 0, 0)
+        toggleButton.Text = "Mostrar Menu"
+        menuVisible = false
+    else
+        -- Mostrar otra vez
+        frame.Size = UDim2.new(0, 200, 0, 320) -- tamaño original
+        for _, child in ipairs(frame:GetChildren()) do
+            if child:IsA("TextButton") or child:IsA("TextBox") then
+                child.Visible = true
+            end
+        end
+        toggleButton.Position = UDim2.new(0, 10, 0, -40)
+        toggleButton.Text = "Ocultar Menu"
+        menuVisible = true
+    end
+end)
+
 -- Botón Speed
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 180, 0, 40)
@@ -99,6 +136,7 @@ buttonInvert.MouseButton1Click:Connect(function()
         end
     end
 end)
+
 
 
 
