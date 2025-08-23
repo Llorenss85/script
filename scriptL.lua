@@ -56,13 +56,56 @@ end)
 -- Acción al presionar el botón de Jump
 buttonJump.MouseButton1Click:Connect(function()
     local char = game.Players.LocalPlayer.Character
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        local hrp = char.HumanoidRootPart
+        hrp.Velocity = Vector3.new(hrp.Velocity.X, 200, hrp.Velocity.Z) -- 200 = fuerza del salto
+    end
+
+end)
+
+
+local char = game.Players.LocalPlayer.Character
+if char and char:FindFirstChild("Humanoid") then
+    local humanoid = char.Humanoid
+    if humanoid:FindFirstChild("BodyHeightScale") then
+        humanoid.BodyHeightScale.Value = 0.5 -- 50% más chico
+        humanoid.BodyWidthScale.Value = 0.5
+        humanoid.BodyDepthScale.Value = 0.5
+        humanoid.HeadScale.Value = 0.5
+    end
+end
+-- Botón Super Jump
+local buttonSuperJump = Instance.new("TextButton")
+buttonSuperJump.Size = UDim2.new(0, 180, 0, 40)
+buttonSuperJump.Position = UDim2.new(0, 10, 0, 210)
+buttonSuperJump.Text = "Super Jump"
+buttonSuperJump.Parent = frame
+
+buttonSuperJump.MouseButton1Click:Connect(function()
+    local char = game.Players.LocalPlayer.Character
+    if char and char:FindFirstChild("HumanoidRootPart") then
+        local hrp = char.HumanoidRootPart
+        hrp.Velocity = Vector3.new(hrp.Velocity.X, 200, hrp.Velocity.Z) -- salto fuerte
+    end
+end)
+
+-- Botón Invertir/Achicar
+local buttonInvert = Instance.new("TextButton")
+buttonInvert.Size = UDim2.new(0, 180, 0, 40)
+buttonInvert.Position = UDim2.new(0, 10, 0, 260)
+buttonInvert.Text = "Invertir/Achicar"
+buttonInvert.Parent = frame
+
+buttonInvert.MouseButton1Click:Connect(function()
+    local char = game.Players.LocalPlayer.Character
     if char and char:FindFirstChild("Humanoid") then
         local humanoid = char.Humanoid
-        local newJump = tonumber(inputJump.Text) -- usa "inputJump"
-        if newJump then
-            humanoid.JumpPower = newJump
-        else
-            warn("Por favor, escribe un número válido para Jump")
+        if humanoid:FindFirstChild("BodyHeightScale") then
+            humanoid.BodyHeightScale.Value = 0.5
+            humanoid.BodyWidthScale.Value = 0.5
+            humanoid.BodyDepthScale.Value = 0.5
+            humanoid.HeadScale.Value = 0.5
         end
     end
 end)
